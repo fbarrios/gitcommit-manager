@@ -65,3 +65,67 @@ class ConfirmScreen(ModalScreen[bool]):
             self.dismiss(False)
         elif key == "q":
             self.app.exit()
+
+
+class MessageScreen(ModalScreen[None]):
+    """Modal screen to display a message."""
+
+    DEFAULT_CSS = """
+    MessageScreen {
+        align: center middle;
+    }
+
+    #message_dialog {
+        width: 70%;
+        max-width: 90;
+        min-width: 40;
+        height: auto;
+        padding: 1 2;
+        border: ascii white;
+    }
+
+    #message_text {
+        content-align: left top;
+    }
+
+    #message_hint {
+        margin-top: 1;
+        content-align: center middle;
+    }
+    """
+
+    def __init__(self, title: str, message: str) -> None:
+        """Initialize the message screen.
+
+        Args:
+            title: Title shown in the dialog border.
+            message: Message text shown in the dialog body.
+        """
+
+        super().__init__()
+        self._title = title
+        self._message = message
+
+    def compose(self) -> ComposeResult:
+        """Compose the dialog content."""
+
+        dialog = Container(
+            Static(self._message, id="message_text"),
+            Static("Press any key to close", id="message_hint"),
+            id="message_dialog",
+        )
+        dialog.styles.border = ("ascii", "white")
+        dialog.border_title = self._title
+        yield dialog
+
+    def on_key(self, event: events.Key) -> None:
+        """Handle message dismissal input keys.
+
+        Args:
+            event: Key event from Textual.
+        """
+
+        if event.key.lower() == "q":
+            self.app.exit()
+        else:
+            self.dismiss(None)

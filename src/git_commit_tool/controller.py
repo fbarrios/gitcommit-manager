@@ -161,24 +161,28 @@ def refresh_status(state: AppState) -> None:
         state.status_scroll = 0
 
 
-def commit_selected(state: AppState) -> None:
+def commit_selected(state: AppState) -> str | None:
     """Commit the selected .gitcommit file, deleting it on success.
 
     Args:
         state: Application state to update.
+
+    Returns:
+        Error message when the commit fails; otherwise None.
     """
 
     selected = _selected_file(state)
     if selected is None:
         state.message = "no selection"
-        return
+        return None
     ok, message = git_commit.run(state.repo_root, selected)
     if not ok:
-        state.message = sanitize_ascii(message)
+        error_message = sanitize_ascii(message)
+        state.message = error_message
         if message == "file not found":
             refresh_files(state)
             refresh_status(state)
-        return
+        return error_message
     delete_ok, delete_message = file_ops.delete(selected.path)
     if not delete_ok:
         state.message = sanitize_ascii(
@@ -188,6 +192,7 @@ def commit_selected(state: AppState) -> None:
         state.message = "commit ok"
     refresh_files(state)
     refresh_status(state)
+    return None
 
 
 def delete_selected(state: AppState) -> None:

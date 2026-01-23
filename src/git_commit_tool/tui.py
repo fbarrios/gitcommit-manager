@@ -10,7 +10,7 @@ from textual.containers import Container, Horizontal, Vertical
 from textual.widgets import Static
 
 from git_commit_tool.app_state import AppState, FocusArea
-from git_commit_tool.confirm_view import ConfirmScreen
+from git_commit_tool.confirm_view import ConfirmScreen, MessageScreen
 from git_commit_tool.controller import (
     build_detail_lines,
     clear_message,
@@ -214,10 +214,13 @@ class GitCommitToolApp(App[None]):
 
     def _on_commit_result(self, confirmed: bool) -> None:
         self.state.focus = self._focus_before_confirm or FocusArea.LIST
+        error_message = None
         if confirmed:
-            commit_selected(self.state)
+            error_message = commit_selected(self.state)
         self._apply_focus()
         self._refresh_panels()
+        if error_message:
+            self.push_screen(MessageScreen("Commit failed", error_message))
 
     def _on_delete_result(self, confirmed: bool) -> None:
         self.state.focus = self._focus_before_confirm or FocusArea.LIST
