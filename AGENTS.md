@@ -1,3 +1,5 @@
+Project intent: Manage .gitcommit message files and provide tooling to review, commit, and clean them up.
+
 - All generated files should use unix EOL. All generated files should end with a newline.
 - For Python conventions see PYTHON.md
 
@@ -10,4 +12,3 @@
 
 # .gitcommit
 - After changing code create a .gitcommit-yyyymmddhhmmss file detailing the change made. First line of commit message must start with codex:  and be a brief summary of the change. Description of the commit message should come after one blank line and can be as descriptive as needed of the changes and how it affects the code, key functions. If in the same conversation user requests changes to the solution, don't create a gitcommit file but update it, rewriting the message only if it makes sense to add information about the latest request -- without forgetting that the original request is probably the commit message.
-
