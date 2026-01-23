@@ -57,9 +57,14 @@ class PanelWidget(Static):
             focused: Whether the panel is focused.
         """
 
-        prefix = "*" if focused else " "
-        self.border_title = f"{prefix}{self._title}"
-        self.styles.border_style = "bright_cyan" if focused else "white"
+        if focused:
+            self.border_title = f"[FOCUS] {self._title}"
+            self.styles.border = ("double", "cyan")
+            self.styles.border_style = "bold bright_cyan"
+        else:
+            self.border_title = self._title
+            self.styles.border = ("ascii", "white")
+            self.styles.border_style = "white"
 
 
 class FooterWidget(Static):
