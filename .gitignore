@@ -1,2 +1,4 @@
 .gitcommit*
+*.pyc
+__pycache__/
 
