@@ -142,10 +142,15 @@ class GitCommitToolApp(App[None]):
         """Finalize layout after mounting."""
 
         self._left_container = self.query_one("#left", Vertical)
-        self._update_left_width()
         self._apply_focus()
-        self._refresh_panels()
         self.set_focus(self.list_panel)
+        self.call_after_refresh(self._sync_layout)
+
+    def _sync_layout(self) -> None:
+        """Refresh layout-dependent state after the first render."""
+
+        self._update_left_width()
+        self._refresh_panels()
 
     def on_resize(self, event: events.Resize) -> None:
         """Handle terminal resize events.
