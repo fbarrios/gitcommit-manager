@@ -1,5 +1,5 @@
 [project]
-name = "git-commit-tool"
+name = "gitcommit-manager"
 version = "0.1.0"
 description = "TUI for managing .gitcommit files"
 requires-python = ">=3.10"
@@ -8,7 +8,7 @@ dependencies = [
 ]
 
 [project.scripts]
-git-commit-tool = "git_commit_tool.main:run"
+gcmm = "git_commit_tool.main:run"
 
 [build-system]
 requires = ["hatchling"]
