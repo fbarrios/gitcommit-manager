@@ -15,8 +15,27 @@
 
 - Python 3.10+
 - Git available on `PATH`
+- Optional: [`uv`](https://github.com/astral-sh/uv) for running/installing without managing a venv manually
 
-## Install (development / editable)
+## Run (development, with `uv`)
+
+From this repo:
+
+```bash
+uv run -- gcmm
+```
+
+## Install / update (with `uv tool`)
+
+From this repo:
+
+```bash
+uv tool install -e .
+```
+
+Then run `gcmm` from anywhere.
+
+## Install (development / editable, with `pip`)
 
 From this repo:
 
@@ -26,12 +45,12 @@ python -m venv .venv
 pip install -e .
 ```
 
-## Run
+## Run (after install)
 
 Run from anywhere inside a Git repository:
 
 ```bash
-git-commit-tool
+gcmm
 ```
 
 If you run it outside a Git repo, it prints an error and exits non-zero.
@@ -75,4 +94,3 @@ Confirm dialogs:
 - Only `.gitcommit*` files in the repository root are managed.
 - The UI is ASCII-only by design.
 - Git errors are shown as messages; failed commits do not delete the `.gitcommit*` file.
-
