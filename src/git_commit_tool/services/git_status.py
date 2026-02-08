@@ -27,7 +27,7 @@ def load(repo_root: Path) -> list[str]:
     """
 
     result = subprocess.run(
-        ["git", "status", "--short"],
+        ["git", "-c", "color.status=always", "status", "--short"],
         cwd=repo_root,
         capture_output=True,
         text=True,
@@ -37,7 +37,7 @@ def load(repo_root: Path) -> list[str]:
         message = result.stderr.strip() or "git status failed"
         logger.error("git status error: %s", message)
         raise GitStatusError(message)
-    output = result.stdout.strip()
+    output = result.stdout.rstrip("\r\n")
     if not output:
         return ["(clean)"]
     return output.splitlines()

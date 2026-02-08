@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Callable
 
+from rich.console import Group, RenderableType
+from rich.text import Text
 from textual import events
 from textual.app import App, ComposeResult
 from textual.containers import Container, Horizontal, Vertical
@@ -41,14 +44,14 @@ class PanelWidget(Static):
         self.styles.padding = (0, 1)
         self.border_title = title
 
-    def set_lines(self, lines: list[str]) -> None:
+    def set_lines(self, lines: Sequence[RenderableType]) -> None:
         """Update the panel content.
 
         Args:
             lines: Lines to render.
         """
 
-        self.update("\n".join(lines))
+        self.update(Group(*lines))
 
     def set_focused(self, focused: bool) -> None:
         """Apply focus styling to the panel.
@@ -308,16 +311,17 @@ class GitCommitToolApp(App[None]):
             lines.append(self._truncate(line, width))
         return lines
 
-    def _render_status_lines(self) -> list[str]:
+    def _render_status_lines(self) -> list[RenderableType]:
         if not self.state.status_lines:
             return ["(no status)"]
         width = max(1, self.status_panel.content_size.width)
         start = self.state.status_scroll
         end = start + self._status_height()
-        lines = [
-            self._truncate(line, width)
-            for line in self.state.status_lines[start:end]
-        ]
+        lines: list[RenderableType] = []
+        for line in self.state.status_lines[start:end]:
+            styled = Text.from_ansi(line)
+            styled.truncate(width, overflow="ellipsis")
+            lines.append(styled)
         return lines or ["(no status)"]
 
     def _render_detail_lines(self) -> list[str]:
