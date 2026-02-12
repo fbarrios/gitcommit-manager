@@ -60,10 +60,13 @@ class ConfirmScreen(ModalScreen[bool]):
 
         key = event.key.lower()
         if key in {"y", "enter"}:
+            event.stop()
             self.dismiss(True)
         elif key in {"n", "escape"}:
+            event.stop()
             self.dismiss(False)
         elif key == "q":
+            event.stop()
             self.app.exit()
 
 
@@ -126,6 +129,8 @@ class MessageScreen(ModalScreen[None]):
         """
 
         if event.key.lower() == "q":
+            event.stop()
             self.app.exit()
         else:
+            event.stop()
             self.dismiss(None)

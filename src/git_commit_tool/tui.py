@@ -10,6 +10,7 @@ from rich.text import Text
 from textual import events
 from textual.app import App, ComposeResult
 from textual.containers import Container, Horizontal, Vertical
+from textual.screen import ModalScreen
 from textual.widgets import Static
 
 from git_commit_tool.app_state import AppState, FocusArea
@@ -178,6 +179,9 @@ class GitCommitToolApp(App[None]):
         """
 
         key = event.key
+        if key == "escape" and not isinstance(self.screen, ModalScreen):
+            self.exit()
+            return
         if key in {"q", "ctrl+c"}:
             self.exit()
             return
@@ -347,13 +351,15 @@ class GitCommitToolApp(App[None]):
     def _help_text(self) -> str:
         if self.state.focus == FocusArea.LIST:
             if not self._has_list_selection():
-                return "Tab focus  q quit"
-            return "Up/Down move  Enter commit  Backspace delete  Tab focus  q quit"
+                return "Tab focus  q/Esc quit"
+            return (
+                "Up/Down move  Enter commit  Backspace delete  Tab focus  q/Esc quit"
+            )
         if self.state.focus == FocusArea.STATUS:
-            return "Up/Down scroll  Tab focus  q quit"
+            return "Up/Down scroll  Tab focus  q/Esc quit"
         if self.state.focus == FocusArea.DETAIL:
-            return "Up/Down scroll  Tab focus  q quit"
-        return "Tab focus  q quit"
+            return "Up/Down scroll  Tab focus  q/Esc quit"
+        return "Tab focus  q/Esc quit"
 
     def _has_list_selection(self) -> bool:
         return bool(self.state.files) and self.state.selected_index is not None

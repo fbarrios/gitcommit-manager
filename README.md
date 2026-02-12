@@ -68,6 +68,7 @@ Create message files in the repository root with names that start with `.gitcomm
 Global:
 
 - `q` / `Ctrl+C`: quit
+- `Esc`: quit (main screen only)
 - `Tab`: cycle focus across panels (list -> status -> detail)
 
 List panel (when focused):
