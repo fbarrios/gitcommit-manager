@@ -199,11 +199,15 @@ class GitCommitToolApp(App[None]):
             self._refresh_panels()
             return
         if key == "enter" and self.state.focus == FocusArea.LIST:
+            if not self._has_list_selection():
+                return
             self._confirm_action(
                 "Commit", "Commit selected file? (y/n)", self._on_commit_result
             )
             return
         if key == "backspace" and self.state.focus == FocusArea.LIST:
+            if not self._has_list_selection():
+                return
             self._confirm_action(
                 "Delete", "Delete selected file? (y/n)", self._on_delete_result
             )
@@ -342,12 +346,17 @@ class GitCommitToolApp(App[None]):
 
     def _help_text(self) -> str:
         if self.state.focus == FocusArea.LIST:
+            if not self._has_list_selection():
+                return "Tab focus  q quit"
             return "Up/Down move  Enter commit  Backspace delete  Tab focus  q quit"
         if self.state.focus == FocusArea.STATUS:
             return "Up/Down scroll  Tab focus  q quit"
         if self.state.focus == FocusArea.DETAIL:
             return "Up/Down scroll  Tab focus  q quit"
         return "Tab focus  q quit"
+
+    def _has_list_selection(self) -> bool:
+        return bool(self.state.files) and self.state.selected_index is not None
 
     @staticmethod
     def _format_footer(left_text: str, right_text: str, width: int) -> str:
